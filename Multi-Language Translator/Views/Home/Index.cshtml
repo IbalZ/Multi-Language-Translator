@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Home - Multi-Language Translator";
+}
+
+<div class="text-center hero-section">
+    <h1 class="display-4 mb-4">🌍 Multi-Language Translator</h1>
+    <p class="lead mb-4">Translate text instantly between multiple languages using Google Cloud Translation API</p>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Quick Features</h5>
+                    <ul class="list-unstyled">
+                        <li>✅ Support for 50+ languages</li>
+                        <li>✅ Real-time translation</li>
+                        <li>✅ Auto-detect source language</li>
+                        <li>✅ Simple and intuitive interface</li>
+                    </ul>
+                    <div class="mt-4">
+                        <a href="@Url.Action("Index", "Translation")" class="btn btn-primary btn-lg me-3">
+                            Start Translating
+                        </a>
+                        <a href="@Url.Action("About")" class="btn btn-outline-secondary">
+                            About Our Project
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hero-section {
+        padding: 3rem 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 0 0 2rem 2rem;
+        margin: -2rem -1rem 3rem -1rem;
+    }
+
+    .hero-section .card {
+        border: none;
+        border-radius: 1rem;
+    }
+</style>

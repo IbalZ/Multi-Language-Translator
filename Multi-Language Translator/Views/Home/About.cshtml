@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "About Our Project";
+}
+
+<div class="container">
+    <h1 class="text-center mb-5">About Our Translation Project</h1>
+
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Project Description</h3>
+                    <p class="card-text">@ViewBag.ProjectDescription</p>
+
+                    <h5 class="mt-4">Assignment Details:</h5>
+                    <ul>
+                        <li><strong>Course:</strong> SWC3633/SWC4443 Web API Development</li>
+                        <li><strong>Objective:</strong> Build consumer Web APIs using third-party API</li>
+                        <li><strong>Technology:</strong> ASP.NET Core MVC, Google Cloud Translation API</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">Our Team</h3>
+                    <div class="row">
+                        @foreach (var member in ViewBag.TeamMembers)
+                        {
+                            <div class="col-md-6 mb-3">
+                                <div class="team-member card">
+                                    <div class="card-body text-center">
+                                        <div class="member-avatar mb-3">
+                                            <div style="width: 80px; height: 80px; background: #667eea; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                                                @member.Name[0]
+                                            </div>
+                                        </div>
+                                        <h5 class="card-title">@member.Name</h5>
+                                        <p class="card-text text-muted">Student ID: @member.StudentId</p>
+                                        <p class="card-text"><strong>Role:</strong> @member.Role</p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

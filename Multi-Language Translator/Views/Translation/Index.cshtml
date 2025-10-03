@@ -1,0 +1,93 @@
+﻿@model LanguageTranslator.Models.TranslationRequest
+@{
+    ViewData["Title"] = "Translation Tool";
+    var languages = ViewBag.Languages as List<LanguageTranslator.Models.LanguageOption>;
+    var result = ViewBag.TranslationResult as LanguageTranslator.Models.TranslationResponse;
+}
+
+<div class="container">
+    <h1 class="text-center mb-5">🔤 Translation Tool</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form method="post" asp-action="Translate">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Text" class="form-label">Text to Translate</label>
+                                    <textarea asp-for="Text" class="form-control" rows="6"
+                                              placeholder="Enter text to translate (max 5000 characters)..."></textarea>
+                                    <div class="form-text">Enter the text you want to translate</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="TargetLanguage" class="form-label">Translate To</label>
+                                    <select asp-for="TargetLanguage" class="form-select">
+                                        @if (languages != null)
+                                        {
+                                            @foreach (var lang in languages)
+                                            {
+                                                <option value="@lang.Code">@lang.Name</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        Translate Text
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Translation Results -->
+                    @if (result != null)
+                    {
+                        <div class="mt-4 p-3 rounded @(result.Success ? "bg-success bg-opacity-10" : "bg-danger bg-opacity-10")">
+                            @if (result.Success)
+                            {
+                                <h5>Translation Result:</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <strong>Original (@result.SourceLanguage):</strong>
+                                        <p class="p-2 bg-light rounded">@result.OriginalText</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <strong>Translated (@result.TargetLanguage):</strong>
+                                        <p class="p-2 bg-light rounded">@result.TranslatedText</p>
+                                    </div>
+                                </div>
+                                <small class="text-muted">@result.Message</small>
+                            }
+                            else
+                            {
+                                <div class="alert alert-danger">
+                                    <h5>Translation Failed</h5>
+                                    <p>@result.Message</p>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Quick Tips -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h6>💡 Quick Tips:</h6>
+                    <ul class="mb-0">
+                        <li>The system will automatically detect the source language</li>
+                        <li>Maximum 5000 characters per translation</li>
+                        <li>Supports 50+ languages including Spanish, French, German, Japanese, and more</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
